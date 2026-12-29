@@ -1,0 +1,1 @@
+{"name":"set-club","private":true,"version":"2.0.0","scripts":{"dev":"vite","build":"node fuente/compilar.cjs"},"dependencies":{"@dimforge/rapier3d-compat":"^0.18.0","draco3d":"^1.5.7","esbuild":"^0.25.12","howler":"^2.2.4","three":"^0.180.0","vite":"^7.3.8"}}

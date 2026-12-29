@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Set Club · Tenis 3D</title>
+<style>
+*{box-sizing:border-box}body{margin:0;overflow:hidden;font: bold 15px system-ui;color:#fffbec;background:#226353;user-select:none}canvas{display:block}
+#score,button,#tip,footer{background:#102f2e;box-shadow:0 4px 10px #13251928;border-radius:14px}
+#score,nav,#tip,footer{position:absolute}#score{top:22px;left:24px;width:166px;padding:11px 15px}
+header{color:#defc65;font-size:12px;letter-spacing:2px;display:flex;align-items:center;gap:8px;margin-bottom:6px;font-style:italic}
+.row{display:flex;align-items:center;gap:9px;border-top:1px solid #ffffff22;padding:3px 0}
+i{display:block;width:10px;height:10px;border-radius:50%;background:#60bbff}i.red{background:#ff8765}
+b{margin-left:auto;font-size:20px}small{font-size:11px;color:#acd1be}
+nav{right:24px;top:22px;display:flex;gap:8px}button{width:44px;height:44px;color:inherit;border:none;cursor:pointer;display:grid;place-items:center}button:hover{background:#23524b}svg{width:21px;height:21px;fill:currentColor}
+#tip,footer{left:50%;transform:translateX(-50%);white-space:nowrap}
+#tip{bottom:16%;padding:11px 19px;color:#112f2c;background:#e1ff64;cursor:pointer;border-radius:30px;font-size:16px}
+footer{bottom:18px;display:flex;align-items:center;gap:20px;padding:11px 18px;font-size:13px;font-weight:500}
+kbd{font:bold 12px system-ui;color:#fffbe8;display:inline-block;padding:3px 7px;border:1px solid #ffffff55;border-bottom-width:2px;border-radius:5px;margin-right:5px}
+@media(max-width:650px),(max-height:550px){#score{transform:scale(.75);transform-origin:top left;top:8px;left:8px}nav{top:8px;right:8px}footer{font-size:11px;gap:8px;padding:7px;bottom:5px}footer span:last-child{display:none}#tip{font-size:13px;bottom:15%}}
+
+#info{position:absolute;top:80px;right:24px;background:#102f2eea;padding:9px 14px;border-radius:10px;font-size:14px}
+#tip{bottom:13%}footer{gap:15px}
+@media(max-width:800px){footer{flex-wrap:wrap;width:95%;justify-content:center;gap:5px}footer span:last-child{display:inline}#info{top:60px;right:8px;font-size:11px}}
+
+#help{position:absolute;right:24px;top:125px;font-size:13px;line-height:1.7;padding:13px 16px;background:#102f2ef2;border-radius:12px;font-weight:500}
+#help strong{color:#deff68}#tip[hidden]~#help{display:none}
+@media(max-width:1050px){#help{display:none}}
+
+#venues,#extra{position:absolute;display:flex;align-items:center;gap:4px;background:#0b202bde;padding:4px;border-radius:12px}
+#venues{top:20px;left:50%;transform:translateX(-50%)}
+#venues a,#extra button{border-radius:8px;color:white;padding:9px 13px;text-decoration:none;font:650 12px system-ui;white-space:nowrap;box-shadow:none;background:none;width:auto;height:auto}
+#venues a.current{background:#ddfc71;color:#112e31}
+#venues a:not(.current):hover,#extra button:hover{background:#ffffff20}
+#extra{top:220px;left:24px;display:grid;gap:0;width:166px}
+#site{display:block;font-size:11px;line-height:1.4;border-top:1px solid #fff3;margin-top:8px;padding-top:6px;color:#fff}
+body:has(#tip[hidden]) #extra,body:has(#tip[hidden]) #venues{display:none}
+body[data-site="2"] i{background:#fff}
+#score,button,footer,#info,#help{background:#0c202be8}
+@media(max-width:940px){#venues{top:auto;bottom:65px}#venues a{font-size:11px;padding:6px}#extra{top:160px;left:8px;width:auto}#extra button{font-size:11px;padding:5px}#score{transform:scale(.75);transform-origin:top left}#tip{bottom:108px}}
+b{white-space:pre;font-variant-numeric:tabular-nums;font-size:18px}
+#extra button{padding-block:7px}
+@media(min-width:941px){#extra{top:213px}}
+@media(max-height:560px){#extra{top:152px}#help{display:none}}
+</style>
+<div id="score">
+<header><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11"/><path d="M2 9Q13 10 15 22M9 2Q11 14 22 15" fill="none" stroke="#102f2e" stroke-width="2"/></svg>SET CLUB</header>
+<div class="row"><i></i>Tú<b id="you">0</b></div>
+<div class="row"><i class="red"></i>IA<b id="bot">0</b></div>
+<small id="scoreNote">Tie-break a 7 · Dif. de 2</small><span id="site"></span></div><div id="venues"></div><div id="extra"><button id="format"></button><button id="style"></button><button id="tour">Recorrer pista [C]</button><button id="replay">Repetición [V]</button></div>
+<nav><button id="sound" title="Sonido (M)" aria-label="Sonido"><svg viewBox="0 0 24 24"><path d="M3 9h4l6-5v16l-6-5H3z"/><path id="waves" d="M16 9q3 3 0 6M19 5q7 7 0 14" stroke="currentColor" stroke-width="2" fill="none"/></svg></button><button id="pause" title="Pausa (P)" aria-label="Pausa"><svg viewBox="0 0 24 24"><path id="bars" d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg></button></nav>
+<div id="tip"></div>
+<div id="help"><strong>Golpea con el aro verde</strong><br>Una pulsación por golpe<br>← → Dirección<br>↑ Profundo · ↓ Corto<br>I Dejada · P Pausa<br>Prepara y suelta al llegar</div><div id="info"></div>
+<footer><span><kbd>WASD / ↔ ↕</kbd> Mover y apuntar</span><span><kbd>Espacio</kbd> Plano</span><span><kbd>J</kbd> Topspin</span><span><kbd>K</kbd> Cortado</span><span><kbd>L</kbd> Globo</span><span><kbd>R</kbd> Reiniciar</span></footer>
+<script src="build/motor.js"></script><script src="build/pasos.js"></script>
+<script src="build/simplex-noise.js"></script><script src="cancha.js"></script><script src="jugadores.js"></script><script src="fisica.js"></script><script src="efectos.js"></script><script src="tenis.js"></script>
+</html>
+
+
+
